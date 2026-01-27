@@ -10,6 +10,7 @@ import tech.chilo.avis.enums.TypeDeRole;
 import tech.chilo.avis.entite.Role;
 import tech.chilo.avis.entite.Utilisateur;
 import tech.chilo.avis.entite.Validation;
+import tech.chilo.avis.mapper.UserMapper;
 import tech.chilo.avis.repository.UtilisateurRepository;
 
 import java.time.Instant;
@@ -49,9 +50,6 @@ public class UtilisateurService implements UserDetailsService {
         if(utilisateurOptional.isPresent()){
             throw new RuntimeException("Votre numero de telephone est dejas associer a un compte ");
         }
-
-        String phoneCrypte = this.passwordEncoder.encode(utilisateur.getPhone());
-        utilisateur.setPhone(phoneCrypte);
 
         Role roleUtilisateur = new Role();
         roleUtilisateur.setLibelle(TypeDeRole.UTILISATEUR);
