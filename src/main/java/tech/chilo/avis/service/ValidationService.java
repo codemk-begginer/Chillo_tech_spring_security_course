@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
+import tech.chilo.avis.config_twilio.SmsSender;
 import tech.chilo.avis.entite.Utilisateur;
 import tech.chilo.avis.entite.Validation;
 import tech.chilo.avis.repository.ValidationsRepository;
@@ -25,6 +26,7 @@ public class ValidationService {
 
 
    private NotificationService notificationService;
+   private SmsSender smsSender;
 
     public void enregistrer(Utilisateur utilisateur){
 
@@ -45,7 +47,7 @@ public class ValidationService {
 
         this.validationsRepository.save(validation);
 
-        this.notificationService.envoyer(validation);
+        this.smsSender.sendSms(validation);
 
 
     }

@@ -6,8 +6,6 @@ import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
-import jakarta.servlet.http.Cookie;
-import jakarta.servlet.http.HttpServletResponse;
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -74,7 +72,7 @@ public class JwtService {
 
 
     private void disableTokens(Utilisateur utilisateur) {
-        final List<Jwt> jwtList = this.jwtRepository.findUtilisateur(utilisateur.getEmail()).peek(
+        final List<Jwt> jwtList = this.jwtRepository.findUtilisateur(utilisateur.getPhone()).peek(
                 jwt -> {
                     jwt.setDesactive(true);
                     jwt.setExpire(true);
@@ -117,13 +115,13 @@ public class JwtService {
         final Map<String, Object> claims =
                 Map.of("nom", utilisateur.getNom(),
                 Claims.EXPIRATION, new Date(expirationTime),
-                Claims.SUBJECT, utilisateur.getEmail()
+                Claims.SUBJECT, utilisateur.getPhone()
         );
 
         final String bearer = Jwts.builder()
                 .setIssuedAt(new Date(currentTime))
                 .setExpiration(new Date(expirationTime))
-                .setSubject(utilisateur.getEmail())
+                .setSubject(utilisateur.getPhone())
                 .setClaims(claims)
                 .signWith(getKey(), SignatureAlgorithm.HS256)
                 .compact();
@@ -138,7 +136,7 @@ public class JwtService {
     public void deconnexion() {
         Utilisateur utilisateur = (Utilisateur) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
         Jwt jwt = this.jwtRepository.findUtilisateurValidToken(
-                utilisateur.getEmail(),
+                utilisateur.getPhone(),
                 false,
                 false
         ).orElseThrow(() -> new RuntimeException(TOKEN_INVALIDE));
@@ -165,7 +163,7 @@ public class JwtService {
           throw new RuntimeException(TOKEN_INVALIDE);
         }
         this.disableTokens(jwt.getUtilisateur());
-       return this.generate(jwt.getUtilisateur().getEmail());
+       return this.generate(jwt.getUtilisateur().getPhone());
     }
 
 

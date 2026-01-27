@@ -11,7 +11,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.filter.OncePerRequestFilter;
 import org.springframework.web.servlet.HandlerExceptionResolver;
 import tech.chilo.avis.entite.Jwt;
-import tech.chilo.avis.entite.Utilisateur;
 import tech.chilo.avis.service.UtilisateurService;
 
 import java.io.IOException;
@@ -50,7 +49,7 @@ public class JwtFilter extends OncePerRequestFilter {
             if(
                     !isTokenExpired
 
-                    && tokenDansLaBDD.getUtilisateur().getEmail().equals(username)
+                    && tokenDansLaBDD.getUtilisateur().getPhone().equals(username)
                     && SecurityContextHolder.getContext().getAuthentication() == null
             ) {
                 UserDetails userDetails = utilisateurService.loadUserByUsername(username);

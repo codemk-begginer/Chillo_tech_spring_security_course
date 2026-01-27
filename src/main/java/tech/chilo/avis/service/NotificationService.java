@@ -15,7 +15,7 @@ public class NotificationService {
         SimpleMailMessage mailMessage = new SimpleMailMessage();
         mailMessage.setFrom("no-reply@chillo.tech");
 
-        mailMessage.setTo(validation.getUtilisateur().getEmail());
+        mailMessage.setTo(validation.getUtilisateur().getPhone());
 
         mailMessage.setSubject("Votre code d'activation");
 

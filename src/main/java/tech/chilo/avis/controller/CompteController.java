@@ -13,6 +13,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import tech.chilo.avis.dto.AuthentificationDTO;
+import tech.chilo.avis.dto.USerRegistrationDto;
 import tech.chilo.avis.entite.Utilisateur;
 import tech.chilo.avis.securite.JwtService;
 import tech.chilo.avis.service.UtilisateurService;
@@ -30,10 +31,10 @@ public class CompteController {
     private JwtService jwtService;
 
     @PostMapping(path = "inscription")
-    public void inscription(@RequestBody Utilisateur utilisateur){
+    public void inscription(@RequestBody @Valid USerRegistrationDto dto){
       log.info("inscription");
 
-      this.utilisateurService.inscription(utilisateur);
+      this.utilisateurService.inscription(dto);
 
     }
 

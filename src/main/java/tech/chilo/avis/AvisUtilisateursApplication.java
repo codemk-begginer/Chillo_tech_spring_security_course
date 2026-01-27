@@ -25,37 +25,37 @@ public class AvisUtilisateursApplication implements CommandLineRunner {
 	@Override
 	public void run(String... args) throws Exception {
 
-		Utilisateur manager = Utilisateur.builder()
-				.actif(true)
-				.nom("manager")
-				.mdp(passwordEncoder.encode("manager"))
-				.email("manager@gmail.com")
-				.role(
-						Role.builder()
-								.libelle(TypeDeRole.MANAGER)
-								.build()
-				)
-				.build();
-
-		manager = this.utilisateurRepository.findByEmail("manager@gmail.com").orElse(manager);
-		this.utilisateurRepository.save(manager);
-
-
-		Utilisateur admin = Utilisateur.builder()
-				.actif(true)
-				.nom("admin")
-				.mdp(passwordEncoder.encode("admin"))
-				.email("admin@gmail.com")
-				.role(
-						Role.builder()
-								.libelle(TypeDeRole.ADMINISTRATEUR)
-								.build()
-				)
-				.build();
-
-	 admin = this.utilisateurRepository.findByEmail("admin@gmail.com").orElse(admin);
-			this.utilisateurRepository.save(admin);
-
+//		Utilisateur manager = Utilisateur.builder()
+//				.actif(true)
+//				.nom("manager")
+//				.mdp(passwordEncoder.encode("manager"))
+//				.phone("manager@gmail.com")
+//				.role(
+//						Role.builder()
+//								.libelle(TypeDeRole.MANAGER)
+//								.build()
+//				)
+//				.build();
+//
+//		manager = this.utilisateurRepository.findByEmail("manager@gmail.com").orElse(manager);
+//		this.utilisateurRepository.save(manager);
+//
+//
+//		Utilisateur admin = Utilisateur.builder()
+//				.actif(true)
+//				.nom("admin")
+//				.mdp(passwordEncoder.encode("admin"))
+//				.phone("admin@gmail.com")
+//				.role(
+//						Role.builder()
+//								.libelle(TypeDeRole.ADMINISTRATEUR)
+//								.build()
+//				)
+//				.build();
+//
+//	 admin = this.utilisateurRepository.findByEmail("admin@gmail.com").orElse(admin);
+//			this.utilisateurRepository.save(admin);
+//
 
 
 	}

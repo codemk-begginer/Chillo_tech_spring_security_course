@@ -1,28 +1,29 @@
-
+name: avis_network
 services:
   db:
-    container_name: postgres-14.18
+    container_name: postgres_avis
     image: postgres:14.18
-    restart: always
+    restart: unless-stopped
     environment:
       POSTGRES_PASSWORD: example
     ports:
       - '5434:5432'
+    networks:
+      - avis_network
 
 
   adminer:
-    container_name: adminer-latest
+    container_name: adminer_avis
     image: adminer:5.3.0-standalone
-    restart: always
+    restart: unless-stopped
     ports:
       - 9082:8080
+    networks:
+      - avis_network
 
-  smtp4dev:
-    image: rnwood/smtp4dev:prerelease
-    restart: always
-    ports:
-      # Change the number before : to the port the web interface should be accessible on
-      - '5001:80'
-      # Change the number before : to the port the SMTP server should be accessible on
-      - '9026:25'
 
+
+networks:
+  avis_network:
+    name: avis_network
+    external: true
