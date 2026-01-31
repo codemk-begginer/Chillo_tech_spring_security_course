@@ -1,10 +1,12 @@
 package tech.chilo.avis.service;
 
+import jakarta.servlet.http.Cookie;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+import tech.chilo.avis.dto.AuthentificationDTO;
 import tech.chilo.avis.dto.USerRegistrationDto;
 import tech.chilo.avis.enums.TypeDeRole;
 import tech.chilo.avis.entite.Role;
@@ -12,12 +14,10 @@ import tech.chilo.avis.entite.Utilisateur;
 import tech.chilo.avis.entite.Validation;
 import tech.chilo.avis.mapper.UserMapper;
 import tech.chilo.avis.repository.UtilisateurRepository;
+import tech.chilo.avis.securite.JwtService;
 
 import java.time.Instant;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 
 @Service
 
@@ -32,7 +32,6 @@ public class UtilisateurService implements UserDetailsService {
     private final BCryptPasswordEncoder passwordEncoder;
 
     private final UserMapper userMapper;
-
 
     public UtilisateurService(UtilisateurRepository utilisateurRepository, ValidationService validationService, BCryptPasswordEncoder passwordEncoder, UserMapper userMapper) {
         this.utilisateurRepository = utilisateurRepository;
@@ -56,7 +55,10 @@ public class UtilisateurService implements UserDetailsService {
         utilisateur.setRole(roleUtilisateur);
         utilisateur =  this.utilisateurRepository.save(utilisateur);
         this.validationService.enregistrer(utilisateur);
+
     }
+
+
 
     public void activation(Map<String, String> activation) {
         Validation validation = this.validationService.lireEnFonctionDuCode(activation.get("code"));
@@ -74,11 +76,11 @@ public class UtilisateurService implements UserDetailsService {
     }
 
     @Override
-    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        return this.utilisateurRepository.findByPhone(username)
+    public UserDetails loadUserByUsername(String phone) throws UsernameNotFoundException {
+        return this.utilisateurRepository.findByPhone(phone)
                 .orElseThrow(
                         () -> new
-                                UsernameNotFoundException("aucun utilisateur ne correspond a cette identifiant ") );
+                                UsernameNotFoundException("aucun utilisateur ne correspond a cet numero de telephone ") );
 
     }
 

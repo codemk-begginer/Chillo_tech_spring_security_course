@@ -6,6 +6,9 @@ public record AuthentificationDTO(
         String username,
 
 
-        String password) {
+        String password,
+
+        String phone
+        ) {
 
 }

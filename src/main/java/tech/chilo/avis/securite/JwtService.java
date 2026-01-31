@@ -25,7 +25,6 @@ import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 @Slf4j
-@AllArgsConstructor
 @Transactional
 @Service
 public class JwtService {
@@ -33,9 +32,17 @@ public class JwtService {
     public static final String BEARER = "bearer";
     public static final String REFRESH = "refresh";
     public static final String TOKEN_INVALIDE = "token invalide";
-    private JwtRepository jwtRepository;
-    private final String ENCRIPTION_KEY = "XbW0yMH928Uy6sZDxdwaASh/OBo+FEUD7yXNYEt4ZzcPTRYCCKk1XokTApCLBWEE";
-  private UtilisateurService utilisateurService;
+    private  final JwtRepository jwtRepository;
+    private final String ENCRIPTION_KEY = "G6FFy632ZghHnozzoClEg1VW3GHL979vEBClRIT3INvebAm9M16ydhTtABqkZEjY\n" +
+            "CxBr4ieqJwIjGzQ5VaNkQKGUfLkIEWTR+ZZ8yhWk9mLigtkpl4sHKeE7fvJVGZsQ\n" +
+            "WIaPT56upT8WA6DayBZoiQvVmokhzy2aj9MOH6sIiP8=";
+
+  private final UtilisateurService utilisateurService;
+
+    public JwtService(JwtRepository jwtRepository, UtilisateurService utilisateurService) {
+        this.jwtRepository = jwtRepository;
+        this.utilisateurService = utilisateurService;
+    }
 
     public Jwt tokenByValue(String value) {
         return this.jwtRepository.findByValeurAndDesactiveAndExpire(
@@ -44,10 +51,13 @@ public class JwtService {
                 false
         ).orElseThrow(() -> new SqlScriptException("Token invalide ou inconnu"));
     }
-    public Map<String, String> generate(String username) {
-        Utilisateur utilisateur = (Utilisateur) this.utilisateurService.loadUserByUsername(username);
+    public Map<String, String> generate(String phone) {
+        Utilisateur utilisateur = (Utilisateur) this.utilisateurService.loadUserByUsername(phone);
         this.disableTokens(utilisateur);
-        final Map<String, String> jwtMap = new java.util.HashMap<>(this.generateJwt(utilisateur));
+
+        final Map<String, String> jwtMap = new java.util.HashMap<>(
+                this.generateJwt(utilisateur)
+        );
 
         RefreshToken refreshToken = RefreshToken.builder()
                 .valeur(UUID.randomUUID().toString())
@@ -113,7 +123,7 @@ public class JwtService {
         final long expirationTime = currentTime + 60 * 5 * 1000;
 
         final Map<String, Object> claims =
-                Map.of("nom", utilisateur.getNom(),
+                Map.of("phone", utilisateur.getPhone(),
                 Claims.EXPIRATION, new Date(expirationTime),
                 Claims.SUBJECT, utilisateur.getPhone()
         );
@@ -165,6 +175,7 @@ public class JwtService {
         this.disableTokens(jwt.getUtilisateur());
        return this.generate(jwt.getUtilisateur().getPhone());
     }
+
 
 
 

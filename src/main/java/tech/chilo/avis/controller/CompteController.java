@@ -18,23 +18,63 @@ import tech.chilo.avis.entite.Utilisateur;
 import tech.chilo.avis.securite.JwtService;
 import tech.chilo.avis.service.UtilisateurService;
 
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @Slf4j
 @RestController
-@AllArgsConstructor
 @RequestMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
 public class CompteController {
 
-    private AuthenticationManager authenticationManager;
-    private UtilisateurService utilisateurService;
-    private JwtService jwtService;
+    private final AuthenticationManager authenticationManager;
+    private final UtilisateurService utilisateurService;
+    private final JwtService jwtService;
+
+    public CompteController(JwtService jwtService, UtilisateurService utilisateurService, AuthenticationManager authenticationManager) {
+        this.jwtService = jwtService;
+        this.utilisateurService = utilisateurService;
+        this.authenticationManager = authenticationManager;
+    }
 
     @PostMapping(path = "inscription")
-    public void inscription(@RequestBody @Valid USerRegistrationDto dto){
+    public void inscription(@RequestBody @Valid USerRegistrationDto dto,HttpServletResponse response){
       log.info("inscription");
 
-      this.utilisateurService.inscription(dto);
+      //this.utilisateurService.inscription(dto);
+
+      Map<String, String> tokens = this.jwtService.generate(dto.phone());
+
+
+        // Création du cookie ACCESS TOKEN
+        Cookie accessTokenCookie = new Cookie(
+                "access_token",
+                tokens.get("bearer") // ton JWT
+        );
+
+        accessTokenCookie.setHttpOnly(true);
+        accessTokenCookie.setSecure(false); // true en HTTPS
+        accessTokenCookie.setPath("/");
+        accessTokenCookie.setMaxAge(5 * 60); // 15 minutes
+
+        // Création du cookie REFRESH TOKEN
+        Cookie refreshTokenCookie = new Cookie(
+                "refresh_token",
+                tokens.get("refresh") // ton JWT
+        );
+
+        refreshTokenCookie.setHttpOnly(true);
+        refreshTokenCookie.setSecure(false); // true en HTTPS
+        refreshTokenCookie.setPath("/");
+        refreshTokenCookie.setMaxAge(15 * 60); // 15 minutes
+
+        response.addCookie(accessTokenCookie);
+        response.addCookie(refreshTokenCookie);
+
+        log.info(accessTokenCookie.getValue());
+        log.info(refreshTokenCookie.getValue());
+
+
 
     }
 
